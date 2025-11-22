@@ -1,0 +1,18 @@
+package org.example.studentdemo.entity;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import lombok.Data;
+
+@Entity
+@Table(name = "classes")
+@Data
+public class Classroom {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @NotBlank(message = "Tên lớp không được để trống")
+    @Size(max = 50, message = "Tên lớp tối đa 50 ký tự")
+    private String name;
+}
